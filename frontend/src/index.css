@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #050816;
+  --bg-mid: #0b1026;
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --fg: #e6ecff;
+  --muted: #9aa4c7;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(124, 92, 255, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(ellipse at top, #1a1f4a 0%, #050816 60%, #02030a 100%);
+  color: var(--fg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* animated starfield */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1px 1px at 10% 20%, #ffffff 50%, transparent 100%),
+    radial-gradient(1px 1px at 30% 70%, #ffffff 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 40%, #22d3ee 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 15%, #ffffff 50%, transparent 100%),
+    radial-gradient(1px 1px at 85% 60%, #7c5cff 50%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, #ffffff 50%, transparent 100%);
+  background-size: 400px 400px;
+  animation: drift 60s linear infinite;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(-200px, -200px, 0); }
+}
+
+.cell-input {
+  text-transform: uppercase;
+}
+
+/* 3D scene helpers */
+.scene {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: var(--shadow-3d);
+}
+
+.glass-strong {
+  background: rgba(10, 14, 35, 0.6);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 18px;
+  box-shadow: var(--shadow-3d);
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+}
+.card-3d:hover {
+  transform: rotateX(4deg) rotateY(-4deg) translateZ(12px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.55), 0 6px 18px rgba(124,92,255,0.35);
+}
+
+.btn-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 12px 20px rgba(0,0,0,0.35);
+  border-radius: 10px;
+}
+.btn-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.35), 0 6px 12px rgba(0,0,0,0.3);
+}
+.btn-3d:hover {
+  transform: translateY(-2px);
+}
+
+.input-3d {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--fg);
+  border-radius: 10px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.input-3d:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124,92,255,0.3), 0 8px 20px rgba(124,92,255,0.2);
+}
+
+.title-3d {
+  text-shadow: 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 rgba(124,92,255,0.4), 0 8px 16px rgba(0,0,0,0.6);
+  letter-spacing: 1px;
+}
+
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotateX(2deg); }
+  50% { transform: translateY(-10px) rotateX(-2deg); }
+}
+
+/* crossword 3d cells */
+.cell-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cell-3d:hover {
+  transform: translateZ(6px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(124,92,255,0.5); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124,92,255,0.8); }
+
+a { color: var(--accent-2); }
+a:hover { color: #67e8f9; }
+
+/* keep tailwind text colors readable on dark */
+.text-slate-900 { color: var(--fg); }
+.text-slate-700 { color: var(--fg); }
+.text-slate-600 { color: var(--muted); }
+.text-slate-500 { color: var(--muted); }
+.bg-white { background: var(--glass) !important; backdrop-filter: blur(12px); }
+.bg-slate-100 { background: transparent !important; }
+.bg-slate-900 { background: rgba(5,8,22,0.8) !important; }
+"
